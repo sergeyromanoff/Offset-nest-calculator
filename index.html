@@ -558,6 +558,78 @@
               </label>
             </div>
 
+            <!-- РАЗДЕЛЕНИЕ КОРОБКИ НА ЧАСТИ ПО ЛИНИИ БИГОВКИ -->
+            <div id="boxSplitPanel" class="bg-slate-900/90 border border-amber-500/35 rounded-xl p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-amber-200 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                  </svg>
+                  <span>Разделить коробку на части:</span>
+                </span>
+                <span id="boxSplitStatusBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">1 часть</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="btnBoxSplit1" type="button" class="py-1.5 px-2 rounded-lg border border-cyan-500 bg-cyan-500/20 text-white text-[11px] font-semibold transition cursor-pointer">
+                  1 часть
+                </button>
+                <button id="btnBoxSplit2" type="button" class="py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-950 hover:border-slate-600 text-slate-300 text-[11px] font-semibold transition cursor-pointer">
+                  На 2 части
+                </button>
+                <button id="btnBoxSplit3" type="button" class="py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-950 hover:border-slate-600 text-slate-300 text-[11px] font-semibold transition cursor-pointer">
+                  На 3 части
+                </button>
+              </div>
+
+              <div id="boxSplitWizardBox" class="hidden space-y-2 pt-1.5 border-t border-slate-800/80">
+                <div id="boxSplitInstructionText" class="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-snug">
+                  Выберите линию разреза на чертеже и нажмите «Разрезать»
+                </div>
+
+                <!-- Быстрые кнопки выбора вертикальной биговки (дублируют клик прямо по линии на чертеже) -->
+                <div class="space-y-1">
+                  <span class="block text-[10px] text-slate-400">Линии биговки между стенками (клик по чертежу или кнопкой):</span>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" data-split-line="x2" class="box-split-line-btn py-1 px-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300 cursor-pointer transition">P1 | P2</button>
+                    <button type="button" data-split-line="x3" class="box-split-line-btn py-1 px-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300 cursor-pointer transition">P2 | P3</button>
+                    <button type="button" data-split-line="x4" class="box-split-line-btn py-1 px-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300 cursor-pointer transition">P3 | P4</button>
+                  </div>
+                </div>
+
+                <!-- Выбор стороны клеевого клапана на стыке (по умолчанию на 2-й части) -->
+                <div id="boxSplitFlapSideWrap" class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] text-slate-400">Клапан склейки (шов 1):</span>
+                    <div class="inline-flex rounded-lg bg-slate-950 border border-slate-700 p-0.5 text-[10px] font-mono">
+                      <button type="button" id="btnFlapSide1_Left" class="px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer transition">На 1-й</button>
+                      <button type="button" id="btnFlapSide1_Right" class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-semibold cursor-pointer transition">На 2-й</button>
+                    </div>
+                  </div>
+                  <div id="boxSplitFlapSide2Row" class="hidden flex items-center justify-between gap-2">
+                    <span class="text-[10px] text-slate-400">Клапан склейки (шов 2):</span>
+                    <div class="inline-flex rounded-lg bg-slate-950 border border-slate-700 p-0.5 text-[10px] font-mono">
+                      <button type="button" id="btnFlapSide2_Left" class="px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer transition">На 2-й</button>
+                      <button type="button" id="btnFlapSide2_Right" class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-semibold cursor-pointer transition">На 3-й</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 pt-0.5">
+                  <button id="btnExecuteBoxSplit" type="button" class="flex-1 py-1.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-xs transition cursor-pointer shadow">
+                    ✂️ Разрезать
+                  </button>
+                  <button id="btnResetBoxSplit" type="button" class="hidden py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition cursor-pointer">
+                    Объединить
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <!-- Сводка габаритов развёртки и кнопка пересчёта раскладки -->
             <div class="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-2.5 space-y-2">
               <div class="flex items-center justify-between text-xs">
@@ -644,6 +716,18 @@
             <p class="text-[11px] text-slate-400 leading-snug">
               Клапаны и крышки соседних коробок вкладываются друг в друга «валетом» с точным зазором между ножами.
             </p>
+            <div id="boxSplitNestModeWrap" class="hidden space-y-1 pt-1 border-t border-slate-800/80">
+              <span class="block text-[11px] font-semibold text-amber-200">Раскладка разделённых частей:</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btnBoxSplitLayoutSet" type="button" class="py-1.5 px-2 rounded-lg border border-cyan-500 bg-cyan-500/15 text-white text-[10px] font-semibold transition cursor-pointer text-center">
+                  🧩 Комплектом на 1 лист
+                </button>
+                <button id="btnBoxSplitLayoutSeparate" type="button" class="py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-slate-600 text-slate-300 text-[10px] font-semibold transition cursor-pointer text-center">
+                  📄 Каждую на свой лист
+                </button>
+              </div>
+            </div>
+
           </div>
 
           <!-- Тираж и приладка -->
@@ -1203,6 +1287,11 @@
       a55BotR: 6,               // A55 дно R (скругление носка крючка)
       boxNestStrategy: 'max_auto', // 'max_auto' | 'valet_axis' | 'no_flip'
       boxSubView: 'die',        // 'die' (крой 1 шт. по умолчанию) | 'sheet' (раскладка на листе) | '3d' (3D-сборка)
+      boxSplitTargetCount: 1,   // 1 | 2 | 3
+      boxPendingSplitLines: [], // ['x2'] или ['x2', 'x4'] выбранные до нажатия «Разрезать»
+      boxAppliedSplitLines: [], // применённые линии разреза ['x2', ...]
+      boxSplitFlapSides: ['right', 'right'], // сторона клапана на стыке: 'right' (на 2-й/3-й части по умолч.) | 'left' (на 1-й/2-й части)
+      boxSplitLayoutMode: 'set', // 'set' (комплектом на 1 лист) | 'separate' (каждую часть на отдельный лист)
       cachedBoxResults: { '35x50': null, '50x70': null },
 
       // Параметры 3D-вида коробки
@@ -3316,8 +3405,660 @@
       return { items: placed, usedW: maxX, usedH: maxY, usedAreaBox: maxX * maxY };
     }
 
+
+    // ============================================================================
+    // РАЗДЕЛЕНИЕ РАЗВЁРТКИ КОРОБКИ НА 2 ИЛИ 3 ЧАСТИ ПО ВЕРТИКАЛЬНЫМ БИГОВКАМ (x2, x3, x4)
+    // ============================================================================
+    function getBoxSplitLineCandidates(g) {
+      return [
+        { id: 'x2', x: g.x2, y1: g.yTopSide, y2: g.yBot, label: 'P1 | P2' },
+        { id: 'x3', x: g.x3, y1: g.yTopSide, y2: g.yBot, label: 'P2 | P3' },
+        { id: 'x4', x: g.x4, y1: g.yTopSide, y2: g.yBot, label: 'P3 | P4' }
+      ];
+    }
+
+    function buildSplitGlueFlapPolygon(xCrease, yTop, yBot, dir, glueW, chamfer, withNotches) {
+      const f = fmtBoxNum;
+      const xTip = xCrease + dir * glueW;
+      const ch = Math.min(chamfer, (yBot - yTop) * 0.25);
+      const pts = [
+        { x: xCrease, y: yTop },
+        { x: xTip, y: yTop + ch },
+        { x: xTip, y: yBot - ch },
+        { x: xCrease, y: yBot }
+      ];
+      const pathD = `M ${f(pts[0].x)} ${f(pts[0].y)} L ${f(pts[1].x)} ${f(pts[1].y)} L ${f(pts[2].x)} ${f(pts[2].y)} L ${f(pts[3].x)} ${f(pts[3].y)} Z`;
+      const notches = [];
+      if (withNotches) {
+        const notchGapFromCrease = 5.0; // 5 мм от линии биговки
+        const notchWidth = 5.0;         // горизонтальная ширина насечки 5 мм
+        const notchStep = 10.0;         // вертикальный шаг 10 мм
+        const nStart = yTop + ch + 6;
+        const nEnd = yBot - ch - 6;
+        const xNear = xCrease + dir * notchGapFromCrease;
+        const xFar = xCrease + dir * (notchGapFromCrease + notchWidth);
+        if (Math.abs(xFar - xCrease) <= glueW + 1e-6) {
+          for (let ny = nStart; ny <= nEnd; ny += notchStep) {
+            if (dir < 0) {
+              // Клапан уходит влево (на 2-й/3-й части): от xFar (дальше от биговки) к xNear (5 мм от биговки), зеркальный наклон
+              notches.push({ x1: xFar, y1: ny + 1.2, x2: xNear, y2: ny - 1.2 });
+            } else {
+              // Клапан уходит вправо (на 1-й/2-й части): от xNear (5 мм от биговки) к xFar (дальше от биговки)
+              notches.push({ x1: xNear, y1: ny - 1.2, x2: xFar, y2: ny + 1.2 });
+            }
+          }
+        }
+      }
+      return { pts, pathD, notches };
+    }
+
+    function computeBoxSplitParts(g) {
+      const lines = (state.boxAppliedSplitLines || []).slice().sort((a, b) => {
+        const order = { x2: 2, x3: 3, x4: 4 };
+        return (order[a] || 0) - (order[b] || 0);
+      });
+      if (lines.length === 0) return null;
+
+      const f = fmtBoxNum;
+      const lineXMap = { x2: g.x2, x3: g.x3, x4: g.x4 };
+      const lineLabelMap = { x2: 'P1 | P2', x3: 'P2 | P3', x4: 'P3 | P4' };
+      const cutXs = lines.map(id => lineXMap[id]);
+      const bounds = [0, ...cutXs, g.totalW];
+
+      const panelNames = ['P1', 'P2', 'P3', 'P4'];
+      const lineIdxMap = { x2: 1, x3: 2, x4: 3 };
+      const cutPanelIndices = [0, ...lines.map(id => lineIdxMap[id]), 4];
+
+      const parts = [];
+      for (let i = 0; i < bounds.length - 1; i++) {
+        const xStart = bounds[i];
+        const xEnd = bounds[i + 1];
+        const pStart = cutPanelIndices[i];
+        const pEnd = cutPanelIndices[i + 1];
+        const includedPanels = panelNames.slice(pStart, pEnd);
+
+        const extraFlaps = [];
+        // Левый стык (если i > 0, разрез lines[i - 1]): клапан добавляется к этой (второй) части, если сторона == 'right'
+        if (i > 0) {
+          const seamIdx = i - 1;
+          const side = state.boxSplitFlapSides[seamIdx] || 'right';
+          if (side === 'right') {
+            extraFlaps.push(
+              buildSplitGlueFlapPolygon(xStart, g.yTopSide, g.yBot, -1, g.glueW, g.glueChamfer, state.boxGlueNotches)
+            );
+          }
+        }
+        // Правый стык (если i < bounds.length - 2, разрез lines[i]): клапан добавляется к этой (первой) части, если сторона == 'left'
+        if (i < bounds.length - 2) {
+          const seamIdx = i;
+          const side = state.boxSplitFlapSides[seamIdx] || 'right';
+          if (side === 'left') {
+            extraFlaps.push(
+              buildSplitGlueFlapPolygon(xEnd, g.yTopSide, g.yBot, +1, g.glueW, g.glueChamfer, state.boxGlueNotches)
+            );
+          }
+        }
+
+        let minX = xStart;
+        let maxX = xEnd;
+        extraFlaps.forEach(fl => {
+          fl.pts.forEach(p => {
+            if (p.x < minX) minX = p.x;
+            if (p.x > maxX) maxX = p.x;
+          });
+        });
+
+        // Приближённый габарит высоты именно этой части
+        let partMinY = g.yTopSide;
+        let partMaxY = g.yBot;
+        if (includedPanels.includes('P1')) {
+          partMinY = Math.min(partMinY, g.yTuckTop);
+        }
+        if (includedPanels.includes('P2') || includedPanels.includes('P4')) {
+          partMinY = Math.min(partMinY, g.yDustTop);
+        }
+        partMaxY = g.yBot + g.maxBottomDepth;
+
+        const partW = maxX - minX;
+        const partH = partMaxY - partMinY;
+
+        // Локальные биговки внутри этой части (без линий разреза, которые стали резом)
+        const localCreases = [];
+        g.creases.forEach(c => {
+          const isVert = Math.abs(c.x1 - c.x2) < 1e-4;
+          if (isVert) {
+            const cx = c.x1;
+            const isCutLine = cutXs.some(kx => Math.abs(cx - kx) < 1e-4);
+            if (!isCutLine && cx > xStart + 1e-4 && cx < xEnd - 1e-4) {
+              localCreases.push({
+                x1: c.x1 - minX, y1: c.y1 - partMinY,
+                x2: c.x2 - minX, y2: c.y2 - partMinY
+              });
+            }
+          } else {
+            const segX1 = Math.max(xStart, Math.min(c.x1, c.x2));
+            const segX2 = Math.min(xEnd, Math.max(c.x1, c.x2));
+            if (segX2 - segX1 > 0.2) {
+              localCreases.push({
+                x1: segX1 - minX, y1: c.y1 - partMinY,
+                x2: segX2 - minX, y2: c.y2 - partMinY
+              });
+            }
+          }
+        });
+
+        // Биговки на местах новых клеевых клапанов стыка
+        extraFlaps.forEach(fl => {
+          const fx = fl.pts[0].x - minX;
+          localCreases.push({
+            x1: fx, y1: g.yTopSide - partMinY,
+            x2: fx, y2: g.yBot - partMinY
+          });
+        });
+
+        const localNotches = [];
+        if (i === 0) {
+          g.glueNotchLines.forEach(n => {
+            localNotches.push({
+              x1: n.x1 - minX, y1: n.y1 - partMinY,
+              x2: n.x2 - minX, y2: n.y2 - partMinY
+            });
+          });
+        }
+        extraFlaps.forEach(fl => {
+          fl.notches.forEach(n => {
+            localNotches.push({
+              x1: n.x1 - minX, y1: n.y1 - partMinY,
+              x2: n.x2 - minX, y2: n.y2 - partMinY
+            });
+          });
+        });
+
+        parts.push({
+          partIndex: i,
+          id: i + 1,
+          name: `Часть ${i + 1} (${includedPanels.join('+')})`,
+          shortName: `Ч.${i + 1} (${includedPanels.join('+')})`,
+          includedPanels,
+          xStart,
+          xEnd,
+          minX,
+          maxX,
+          partMinY,
+          partMaxY,
+          partW,
+          partH,
+          extraFlaps,
+          localCreases,
+          localNotches,
+          cutLineLabels: lines.map(id => lineLabelMap[id])
+        });
+      }
+
+      return {
+        lines,
+        cutXs,
+        parts
+      };
+    }
+
+    // Отрисовка одной части развёртки в локальных координатах (0,0 .. partW, partH) с клиппингом по [xStart..xEnd] + достроенные клапаны
+    function renderBoxSplitPartGroupSvg(g, part, clipUid) {
+      const f = fmtBoxNum;
+      const offsetX = -part.minX;
+      const offsetY = -part.partMinY;
+
+      const creaseSvg = part.localCreases
+        .map(c => `<line x1="${f(c.x1)}" y1="${f(c.y1)}" x2="${f(c.x2)}" y2="${f(c.y2)}" />`)
+        .join('');
+
+      const cutLinesSvg = [];
+      // Линии реза на границах разделения (бывшие биговки)
+      if (part.xStart > 1e-4) {
+        const lx = f(part.xStart + offsetX);
+        cutLinesSvg.push(`<line x1="${lx}" y1="${f(g.yTopSide + offsetY)}" x2="${lx}" y2="${f(g.yBot + offsetY)}" />`);
+      }
+      if (part.xEnd < g.totalW - 1e-4) {
+        const rx = f(part.xEnd + offsetX);
+        cutLinesSvg.push(`<line x1="${rx}" y1="${f(g.yTopSide + offsetY)}" x2="${rx}" y2="${f(g.yBot + offsetY)}" />`);
+      }
+
+      // Достроенные клеевые клапаны стыка
+      const flapsSvg = part.extraFlaps.map(fl => {
+        const ptsStr = fl.pts.map(p => `${f(p.x + offsetX)},${f(p.y + offsetY)}`).join(' ');
+        return `<polygon points="${ptsStr}" />`;
+      }).join('');
+
+      const notchesSvg = part.localNotches
+        .map(n => `<line x1="${f(n.x1)}" y1="${f(n.y1)}" x2="${f(n.x2)}" y2="${f(n.y2)}" />`)
+        .join('');
+
+      const clipX = f(part.xStart + offsetX - 0.15);
+      const clipW = f((part.xEnd - part.xStart) + 0.3);
+      const clipH = f(part.partH + 2);
+
+      return {
+        defs: `<clipPath id="${clipUid}"><rect x="${clipX}" y="-1" width="${clipW}" height="${clipH}" /></clipPath>`,
+        fillSvg: `
+          <g clip-path="url(#${clipUid})">
+            <path d="${g.outerPath}" transform="translate(${f(offsetX)}, ${f(offsetY)})" />
+          </g>
+          ${flapsSvg}
+        `,
+        creaseSvg,
+        cutSvg: `
+          <g clip-path="url(#${clipUid})">
+            <g transform="translate(${f(offsetX)}, ${f(offsetY)})">
+              <path d="${g.outerPath}" />
+              ${g.innerCuts.map(p => `<path d="${p}" />`).join('')}
+            </g>
+          </g>
+          ${cutLinesSvg.join('')}
+          ${flapsSvg}
+          ${notchesSvg}
+        `
+      };
+    }
+
+    function buildBoxSplitPartBitmask(g, part, angle, gapMm, res) {
+      const rotW = (angle === 90 || angle === 270) ? part.partH : part.partW;
+      const rotH = (angle === 90 || angle === 270) ? part.partW : part.partH;
+      const halfGap = gapMm * 0.5;
+
+      const maskW = Math.ceil((rotW + gapMm) * res);
+      const maskH = Math.ceil((rotH + gapMm) * res);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, maskW);
+      canvas.height = Math.max(1, maskH);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const drawPartShape = () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(part.xStart - part.minX - 0.1, -1, (part.xEnd - part.xStart) + 0.2, part.partH + 2);
+        ctx.clip();
+        ctx.translate(-part.minX, -part.partMinY);
+        const p2d = new Path2D(g.outerPath);
+        ctx.fill(p2d);
+        if (gapMm > 0.01) ctx.stroke(p2d);
+        ctx.restore();
+
+        // Добавляем выступающие клеевые клапаны стыка
+        part.extraFlaps.forEach(fl => {
+          ctx.beginPath();
+          fl.pts.forEach((p, idx) => {
+            const lx = p.x - part.minX;
+            const ly = p.y - part.partMinY;
+            if (idx === 0) ctx.moveTo(lx, ly);
+            else ctx.lineTo(lx, ly);
+          });
+          ctx.closePath();
+          ctx.fill();
+          if (gapMm > 0.01) ctx.stroke();
+        });
+      };
+
+      let realAreaMm2 = 0;
+      if (angle === 0) {
+        ctx.save();
+        ctx.scale(res, res);
+        ctx.fillStyle = '#ffffff';
+        drawPartShape();
+        ctx.restore();
+        const rawData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let pxCount = 0;
+        for (let i = 3; i < rawData.length; i += 4) {
+          if (rawData[i] > 127) pxCount++;
+        }
+        realAreaMm2 = pxCount / (res * res);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      ctx.save();
+      ctx.scale(res, res);
+      ctx.translate(halfGap, halfGap);
+      if (angle === 180) {
+        ctx.translate(part.partW, part.partH);
+        ctx.rotate(Math.PI);
+      } else if (angle === 90) {
+        ctx.translate(part.partH, 0);
+        ctx.rotate(Math.PI / 2);
+      } else if (angle === 270) {
+        ctx.translate(0, part.partW);
+        ctx.rotate(-Math.PI / 2);
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = gapMm;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      drawPartShape();
+      ctx.restore();
+
+      const imgData = ctx.getImageData(0, 0, maskW, maskH).data;
+      const wordsPerRow = Math.ceil(maskW / 32);
+      const rows = new Array(maskH);
+      const nonEmptyRows = [];
+
+      for (let y = 0; y < maskH; y++) {
+        const rowArr = new Uint32Array(wordsPerRow);
+        let hasBits = false;
+        const rowOff = y * maskW * 4;
+        for (let x = 0; x < maskW; x++) {
+          if (imgData[rowOff + x * 4 + 3] > 64) {
+            rowArr[x >>> 5] |= (1 << (x & 31));
+            hasBits = true;
+          }
+        }
+        rows[y] = rowArr;
+        if (hasBits) nonEmptyRows.push(y);
+      }
+
+      const checkOrder = [];
+      if (nonEmptyRows.length > 0) {
+        const mid = nonEmptyRows[Math.floor(nonEmptyRows.length / 2)];
+        const q1 = nonEmptyRows[Math.floor(nonEmptyRows.length / 4)];
+        const q3 = nonEmptyRows[Math.floor((nonEmptyRows.length * 3) / 4)];
+        const first = nonEmptyRows[0];
+        const last = nonEmptyRows[nonEmptyRows.length - 1];
+        const priority = new Set([mid, q1, q3, first, last]);
+        priority.forEach(r => checkOrder.push(r));
+        for (let i = 0; i < nonEmptyRows.length; i++) {
+          if (!priority.has(nonEmptyRows[i])) checkOrder.push(nonEmptyRows[i]);
+        }
+      }
+
+      return { angle, rotW, rotH, maskW, maskH, wordsPerRow, rows, nonEmptyRows, checkOrder, realAreaMm2, partIndex: part.partIndex };
+    }
+
+    function tryPackBoxSplitSetCopies(zoneW, zoneH, gapMm, res, partMasksList, numSets, scanMode) {
+      const boardW = Math.ceil((zoneW + gapMm) * res) + 2;
+      const boardH = Math.ceil((zoneH + gapMm) * res) + 2;
+      const boardWords = Math.ceil(boardW / 32) + 1;
+      const board = new Uint32Array(boardH * boardWords);
+
+      const queue = [];
+      for (let s = 0; s < numSets; s++) {
+        partMasksList.forEach(pm => {
+          queue.push({ partIndex: pm.partIndex, part: pm.part, masks: pm.masks, setNum: s + 1, area: pm.part.partW * pm.part.partH });
+        });
+      }
+      queue.sort((a, b) => b.area - a.area);
+
+      const placed = [];
+      const coarseStep = Math.max(2, Math.round(2 * res));
+
+      for (let qIdx = 0; qIdx < queue.length; qIdx++) {
+        const job = queue[qIdx];
+        let bestPlacement = null;
+
+        for (let mIdx = 0; mIdx < job.masks.length; mIdx++) {
+          const m = job.masks[mIdx];
+          const maxGx = Math.floor((zoneW - m.rotW) * res + 1e-6);
+          const maxGy = Math.floor((zoneH - m.rotH) * res + 1e-6);
+          if (maxGx < 0 || maxGy < 0) continue;
+
+          let foundGx = -1;
+          let foundGy = -1;
+
+          if (scanMode === 'row') {
+            outerR:
+            for (let gy = 0; gy <= maxGy; gy += coarseStep) {
+              if (bestPlacement && gy > bestPlacement.gy + coarseStep) break;
+              for (let gx = 0; gx <= maxGx; gx += coarseStep) {
+                if (!collidesBoxBitmask(board, boardWords, m, gx, gy)) {
+                  foundGx = gx;
+                  foundGy = gy;
+                  break outerR;
+                }
+              }
+            }
+          } else {
+            outerC:
+            for (let gx = 0; gx <= maxGx; gx += coarseStep) {
+              if (bestPlacement && gx > bestPlacement.gx + coarseStep) break;
+              for (let gy = 0; gy <= maxGy; gy += coarseStep) {
+                if (!collidesBoxBitmask(board, boardWords, m, gx, gy)) {
+                  foundGx = gx;
+                  foundGy = gy;
+                  break outerC;
+                }
+              }
+            }
+          }
+
+          if (foundGx >= 0) {
+            if (scanMode === 'row') {
+              while (foundGy > 0 && !collidesBoxBitmask(board, boardWords, m, foundGx, foundGy - 1)) foundGy--;
+              while (foundGx > 0 && !collidesBoxBitmask(board, boardWords, m, foundGx - 1, foundGy)) foundGx--;
+            } else {
+              while (foundGx > 0 && !collidesBoxBitmask(board, boardWords, m, foundGx - 1, foundGy)) foundGx--;
+              while (foundGy > 0 && !collidesBoxBitmask(board, boardWords, m, foundGx, foundGy - 1)) foundGy--;
+            }
+            const score = scanMode === 'row' ? (foundGy * 10000 + foundGx) : (foundGx * 10000 + foundGy);
+            if (!bestPlacement || score < bestPlacement.score) {
+              bestPlacement = { m, gx: foundGx, gy: foundGy, score };
+            }
+          }
+        }
+
+        if (!bestPlacement) return null;
+
+        stampBoxBitmask(board, boardWords, bestPlacement.m, bestPlacement.gx, bestPlacement.gy);
+        placed.push({
+          x: bestPlacement.gx / res,
+          y: bestPlacement.gy / res,
+          w: bestPlacement.m.rotW,
+          h: bestPlacement.m.rotH,
+          angle: bestPlacement.m.angle,
+          isNestedVariant: bestPlacement.m.angle === 180 || bestPlacement.m.angle === 270,
+          partIndex: job.partIndex,
+          partId: job.part.id,
+          partName: job.part.shortName,
+          setNum: job.setNum
+        });
+      }
+
+      let maxX = 0, maxY = 0;
+      placed.forEach(p => {
+        if (p.x + p.w > maxX) maxX = p.x + p.w;
+        if (p.y + p.h > maxY) maxY = p.y + p.h;
+      });
+
+      return { items: placed, usedAreaBox: maxX * maxY };
+    }
+
+    function calculateSplitBoxLayoutForFormat(formatObj, g, splitInfo) {
+      const zoneW = formatObj.workW;
+      const zoneH = formatObj.workH;
+      const gap = state.gap;
+      const strategy = state.boxNestStrategy;
+      const res = 1.0;
+
+      const angles = strategy === 'no_flip' ? [0, 90] : [0, 180, 90, 270];
+
+      const partMasksList = splitInfo.parts.map(part => {
+        const masks = angles.map(ang => buildBoxSplitPartBitmask(g, part, ang, gap, res));
+        const realArea = masks[0]?.realAreaMm2 || (part.partW * part.partH * 0.75);
+        return { partIndex: part.partIndex, part, masks, realAreaMm2: realArea };
+      });
+
+      const totalSingleBoxArea = partMasksList.reduce((acc, p) => acc + p.realAreaMm2, 0);
+
+      // РЕЖИМ Б: КАЖДУЮ ЧАСТЬ КОРОБКИ НА СВОЙ ОТДЕЛЬНЫЙ ЛИСТ
+      if (state.boxSplitLayoutMode === 'separate') {
+        const separateSheets = partMasksList.map(pm => {
+          const candidates = [
+            runGreedyBoxNestPass(zoneW, zoneH, gap, res, [pm.masks[0], pm.masks[1] || pm.masks[0]], 'row', true),
+            runGreedyBoxNestPass(zoneW, zoneH, gap, res, [pm.masks[0], pm.masks[1] || pm.masks[0]], 'col', true),
+            runGreedyBoxNestPass(zoneW, zoneH, gap, res, pm.masks, 'row', false),
+            runGreedyBoxNestPass(zoneW, zoneH, gap, res, pm.masks, 'col', false)
+          ];
+          let best = candidates[0];
+          candidates.forEach(c => {
+            if (c.items.length > best.items.length || (c.items.length === best.items.length && c.items.length > 0 && c.usedAreaBox < best.usedAreaBox)) {
+              best = c;
+            }
+          });
+
+          const count = best.items.length;
+          const itemsWithPart = best.items.map(it => ({
+            ...it,
+            partIndex: pm.partIndex,
+            partId: pm.part.id,
+            partName: pm.part.shortName,
+            setNum: 1
+          }));
+
+          const totalArea = count * pm.realAreaMm2;
+          const zoneUtilPct = (totalArea / (zoneW * zoneH)) * 100;
+          const sheetUtilPct = (totalArea / (formatObj.sheetW * formatObj.sheetH)) * 100;
+          const targetQty = state.quantity;
+          const netSheets = count > 0 ? Math.ceil(targetQty / count) : 0;
+          const grossSheets = count > 0 ? netSheets + state.makeready : 0;
+
+          return {
+            shapeIndex: pm.partIndex,
+            shapeId: pm.part.id,
+            shapeName: pm.part.shortName,
+            wMm: fmtBoxNum(pm.part.partW),
+            hMm: fmtBoxNum(pm.part.partH),
+            qtyInSet: 1,
+            targetQty,
+            items: itemsWithPart,
+            count,
+            singlePieceArea: pm.realAreaMm2,
+            zoneUtilPct,
+            sheetUtilPct,
+            netSheets,
+            grossSheets,
+            label: count > 0
+              ? `Лист для ${pm.part.name} (${count} шт/л)`
+              : `${pm.part.name} не помещается в зону`
+          };
+        });
+
+        const sumNetAll = separateSheets.reduce((s, sh) => s + sh.netSheets, 0);
+        const sumGrossAll = separateSheets.reduce((s, sh) => s + sh.grossSheets, 0);
+        const minPerSheet = separateSheets.length > 0 ? Math.min(...separateSheets.map(s => s.count)) : 0;
+
+        return {
+          format: formatObj,
+          isBoxMode: true,
+          isBoxSplitMode: true,
+          isSeparateMode: true,
+          separateSheets,
+          boxGeom: g,
+          boxSplitInfo: splitInfo,
+          items: separateSheets[0]?.items || [],
+          count: minPerSheet,
+          totalPiecesOnSheet: separateSheets.reduce((s, sh) => s + sh.count, 0),
+          piecesPerSet: splitInfo.parts.length,
+          label: `Раздельные листы (${splitInfo.parts.length} части)`,
+          gainOverGrid: 0,
+          singlePieceArea: totalSingleBoxArea,
+          zoneUtilPct: separateSheets[0]?.zoneUtilPct || 0,
+          sheetUtilPct: separateSheets[0]?.sheetUtilPct || 0,
+          netSheets: sumNetAll,
+          grossSheets: sumGrossAll,
+          sumNetAllSheets: sumNetAll,
+          sumGrossAllSheets: sumGrossAll
+        };
+      }
+
+      // РЕЖИМ А: КОМПЛЕКТОМ НА ОДИН ЛИСТ (РАВНОЕ КОЛИЧЕСТВО ВСЕХ ЧАСТЕЙ)
+      const maxPossibleSets = Math.min(80, Math.floor((zoneW * zoneH) / Math.max(1, totalSingleBoxArea)));
+      let low = 1;
+      let high = Math.max(1, maxPossibleSets);
+      let bestSets = 0;
+      let bestPlaced = [];
+
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        const tryRow = tryPackBoxSplitSetCopies(zoneW, zoneH, gap, res, partMasksList, mid, 'row');
+        const tryCol = tryPackBoxSplitSetCopies(zoneW, zoneH, gap, res, partMasksList, mid, 'col');
+        let chosen = null;
+        if (tryRow && tryCol) {
+          chosen = tryRow.usedAreaBox <= tryCol.usedAreaBox ? tryRow : tryCol;
+        } else {
+          chosen = tryRow || tryCol;
+        }
+        if (chosen) {
+          bestSets = mid;
+          bestPlaced = chosen.items;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+
+      // Центрируем уложенные комплекты в рабочей зоне
+      let centeredItems = bestPlaced;
+      if (bestPlaced.length > 0) {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        bestPlaced.forEach(it => {
+          if (it.x < minX) minX = it.x;
+          if (it.y < minY) minY = it.y;
+          if (it.x + it.w > maxX) maxX = it.x + it.w;
+          if (it.y + it.h > maxY) maxY = it.y + it.h;
+        });
+        const shiftX = (zoneW - (maxX - minX)) / 2 - minX;
+        const shiftY = (zoneH - (maxY - minY)) / 2 - minY;
+        centeredItems = bestPlaced.map(it => ({
+          ...it,
+          x: fmtBoxNum(it.x + shiftX),
+          y: fmtBoxNum(it.y + shiftY)
+        }));
+      }
+
+      const totalPartsOnSheet = bestSets * splitInfo.parts.length;
+      const totalArea = bestSets * totalSingleBoxArea;
+      const zoneUtilPct = (totalArea / (zoneW * zoneH)) * 100;
+      const sheetUtilPct = (totalArea / (formatObj.sheetW * formatObj.sheetH)) * 100;
+      const netSheets = bestSets > 0 ? Math.ceil(state.quantity / bestSets) : 0;
+      const grossSheets = bestSets > 0 ? netSheets + state.makeready : 0;
+
+      return {
+        format: formatObj,
+        isBoxMode: true,
+        isBoxSplitMode: true,
+        isSeparateMode: false,
+        separateSheets: [],
+        boxGeom: g,
+        boxSplitInfo: splitInfo,
+        items: centeredItems,
+        count: bestSets,
+        totalPiecesOnSheet: totalPartsOnSheet,
+        piecesPerSet: splitInfo.parts.length,
+        label: bestSets > 0
+          ? `Комплекты на листе (${splitInfo.parts.length} части • ${totalPartsOnSheet} дет./л)`
+          : 'Комплект из частей не помещается в зону листа',
+        gainOverGrid: 0,
+        singlePieceArea: totalSingleBoxArea,
+        zoneUtilPct,
+        sheetUtilPct,
+        netSheets,
+        grossSheets
+      };
+    }
+
+    function getBoxSplitPartTransform(part, ox, oy, item) {
+      const f = fmtBoxNum;
+      const x = ox + item.x;
+      const y = oy + item.y;
+      if (item.angle === 0) return `translate(${f(x)}, ${f(y)})`;
+      if (item.angle === 180) return `translate(${f(x + part.partW)}, ${f(y + part.partH)}) rotate(180)`;
+      if (item.angle === 90) return `translate(${f(x + part.partH)}, ${f(y)}) rotate(90)`;
+      return `translate(${f(x)}, ${f(y + part.partW)}) rotate(270)`;
+    }
+
     function calculateBoxLayoutForFormat(formatObj) {
       const g = calculateBoxGeometry();
+      const splitInfo = computeBoxSplitParts(g);
+      if (splitInfo) {
+        return calculateSplitBoxLayoutForFormat(formatObj, g, splitInfo);
+      }
       const zoneW = formatObj.workW;
       const zoneH = formatObj.workH;
       const gap = state.gap;
@@ -4046,7 +4787,83 @@
       const f = fmtBoxNum;
       const svg = document.getElementById('sheetSvg');
       const showDims = document.getElementById('chkShowDims').checked;
+      const splitInfo = computeBoxSplitParts(g);
 
+      // Если коробка уже разрезана на 2 или 3 части — рисуем разделённые секции с визуальным зазором между ними
+      if (splitInfo) {
+        const visualSep = 22; // мм зазора между частями на превью кроя
+        const totalDrawW = splitInfo.parts.reduce((acc, p) => acc + p.partW, 0) + visualSep * (splitInfo.parts.length - 1);
+        const maxDrawH = Math.max(...splitInfo.parts.map(p => p.partH));
+
+        const padLeft = showDims ? 30 : 16;
+        const padTop = showDims ? 34 : 16;
+        const padRight = showDims ? 36 : 16;
+        const padBottom = showDims ? 34 : 16;
+
+        const vbW = totalDrawW + padLeft + padRight;
+        const vbH = maxDrawH + padTop + padBottom;
+        const strokeW = Math.max(0.55, Math.min(1.4, Math.max(totalDrawW, maxDrawH) / 520));
+        const fontSize = Math.max(7, Math.min(13, Math.max(totalDrawW, maxDrawH) / 50));
+
+        const viewport = document.getElementById('canvasViewport');
+        const availW = Math.max(280, viewport.clientWidth - 48);
+        const availH = Math.max(260, viewport.clientHeight - 48);
+        const scale = Math.min(availW / vbW, availH / vbH);
+
+        svg.setAttribute('width', `${Math.round(vbW * scale)}`);
+        svg.setAttribute('height', `${Math.round(vbH * scale)}`);
+        svg.setAttribute('viewBox', `0 0 ${f(vbW)} ${f(vbH)}`);
+
+        const partPalette = [
+          'rgba(56, 189, 248, 0.08)',
+          'rgba(52, 211, 153, 0.08)',
+          'rgba(251, 191, 36, 0.08)'
+        ];
+
+        let curX = 0;
+        let defsHtml = '';
+        let partsHtml = '';
+
+        splitInfo.parts.forEach((part, pIdx) => {
+          const rendered = renderBoxSplitPartGroupSvg(g, part, `splitPartClip_${pIdx}`);
+          defsHtml += rendered.defs;
+          const yOff = (maxDrawH - part.partH) / 2;
+
+          partsHtml += `
+            <g transform="translate(${f(curX)}, ${f(yOff)})">
+              <g fill="${partPalette[pIdx % partPalette.length]}" stroke="none">${rendered.fillSvg}</g>
+              <g stroke="#3b82f6" stroke-width="${f(strokeW)}" stroke-dasharray="${f(strokeW * 4)} ${f(strokeW * 3)}" fill="none" stroke-linecap="round">
+                ${rendered.creaseSvg}
+              </g>
+              <g stroke="#ef4444" stroke-width="${f(strokeW * 1.15)}" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                ${rendered.cutSvg}
+              </g>
+          `;
+
+          if (showDims) {
+            partsHtml += `
+              <g font-family="JetBrains Mono, monospace" font-size="${f(fontSize * 0.9)}" text-anchor="middle">
+                <text x="${f(part.partW / 2)}" y="${f(-14)}" fill="#fbbf24" font-weight="700">${part.name}</text>
+                <text x="${f(part.partW / 2)}" y="${f(-4)}" fill="#38bdf8" font-size="${f(fontSize * 0.8)}">${f(part.partW)} × ${f(part.partH)} мм</text>
+              </g>
+            `;
+          }
+
+          partsHtml += `</g>`;
+          curX += part.partW + visualSep;
+        });
+
+        svg.innerHTML = `
+          <defs>${defsHtml}</defs>
+          <g transform="translate(${f(padLeft)}, ${f(padTop)})">
+            ${partsHtml}
+          </g>
+        `;
+        applyTransform();
+        return;
+      }
+
+      // Стандартный режим целой развёртки (1 часть) + интерактивный выбор линий биговки для разреза
       const padLeft = showDims ? 36 : 16;
       const padTop = showDims ? 30 : 16;
       const padRight = showDims ? 44 : 16;
@@ -4078,6 +4895,51 @@
             ${g.glueNotchLines.map(n => `<line x1="${f(n.x1)}" y1="${f(n.y1)}" x2="${f(n.x2)}" y2="${f(n.y2)}" />`).join('')}
           </g>
       `;
+
+      // Интерактивная подсветка и кликабельные зоны по вертикальным линиям биговки (x2, x3, x4)
+      if (state.boxSplitTargetCount > 1) {
+        const candidates = getBoxSplitLineCandidates(g);
+        const sortedPending = (state.boxPendingSplitLines || []).slice().sort((a, b) => ({ x2: 2, x3: 3, x4: 4 }[a] - { x2: 2, x3: 3, x4: 4 }[b]));
+
+        html += `<g id="SPLIT_INTERACTIVE">`;
+        candidates.forEach(cand => {
+          const selIdx = sortedPending.indexOf(cand.id);
+          const isSelected = selIdx !== -1;
+          const lineStroke = isSelected ? '#f59e0b' : 'rgba(250, 204, 21, 0.45)';
+          const lineW = isSelected ? strokeW * 2.4 : strokeW * 1.6;
+
+          html += `
+            <line x1="${f(cand.x)}" y1="${f(cand.y1)}" x2="${f(cand.x)}" y2="${f(cand.y2)}"
+                  stroke="${lineStroke}" stroke-width="${f(lineW)}" stroke-dasharray="${f(strokeW * 5)} ${f(strokeW * 2.5)}" />
+          `;
+
+          if (isSelected) {
+            const side = state.boxSplitFlapSides[selIdx] || 'right';
+            const dir = side === 'right' ? -1 : +1;
+            const previewFlap = buildSplitGlueFlapPolygon(cand.x, cand.y1, cand.y2, dir, g.glueW, g.glueChamfer, false);
+            const ptsStr = previewFlap.pts.map(p => `${f(p.x)},${f(p.y)}`).join(' ');
+            html += `
+              <polygon points="${ptsStr}" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="${f(strokeW * 1.1)}" stroke-dasharray="${f(strokeW * 3)} ${f(strokeW * 2)}" />
+            `;
+          }
+
+          // Плашка-метка на линии разреза
+          const badgeY = g.yTopSide + g.H * 0.22;
+          const badgeText = isSelected ? `✂️ ШОВ ${selIdx + 1}` : `✂️ ${cand.label}`;
+          const badgeW = fontSize * 5.6;
+          const badgeH = fontSize * 1.55;
+          html += `
+            <g class="box-crease-hit cursor-pointer" data-split-line="${cand.id}">
+              <rect x="${f(cand.x - 8)}" y="${f(cand.y1)}" width="16" height="${f(cand.y2 - cand.y1)}" fill="transparent" />
+              <rect x="${f(cand.x - badgeW / 2)}" y="${f(badgeY - badgeH / 2)}" width="${f(badgeW)}" height="${f(badgeH)}" rx="${f(fontSize * 0.35)}"
+                    fill="${isSelected ? '#f59e0b' : '#0f172a'}" stroke="${isSelected ? '#fef08a' : '#f59e0b'}" stroke-width="${f(strokeW * 0.9)}" />
+              <text x="${f(cand.x)}" y="${f(badgeY + fontSize * 0.3)}" text-anchor="middle" font-family="JetBrains Mono, monospace"
+                    font-size="${f(fontSize * 0.72)}" font-weight="700" fill="${isSelected ? '#0f172a' : '#fde047'}">${badgeText}</text>
+            </g>
+          `;
+        });
+        html += `</g>`;
+      }
 
       if (showDims) {
         const dimColor = '#38bdf8';
@@ -4120,19 +4982,80 @@
 
       html += `</g>`;
       svg.innerHTML = html;
+
+      // Привязываем клик по линиям биговки на чертеже
+      svg.querySelectorAll('.box-crease-hit').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          togglePendingSplitLine(el.dataset.splitLine);
+        });
+      });
+
       applyTransform();
     }
 
     function exportSingleBoxDieSvg() {
       const f = fmtBoxNum;
       const g = calculateBoxGeometry();
-      const w = f(g.totalW);
-      const h = f(g.totalH);
       const typeLabel = g.isEcma020
         ? 'ECMA-A20.20.03.01'
         : (g.isEcma055
             ? (state.boxBottomSwapped ? 'ECMA-A55.20.01.01-SWAP' : 'ECMA-A55.20.01.01')
             : 'ECMA-A60.20.01.01');
+
+      const splitInfo = computeBoxSplitParts(g);
+      if (splitInfo) {
+        const gapBetweenParts = 15;
+        const totalW = f(splitInfo.parts.reduce((acc, p) => acc + p.partW, 0) + gapBetweenParts * (splitInfo.parts.length - 1));
+        const totalH = f(Math.max(...splitInfo.parts.map(p => p.partH)));
+
+        let curX = 0;
+        let defs = '';
+        let creasesOut = '';
+        let cutsOut = '';
+
+        splitInfo.parts.forEach((part, idx) => {
+          const r = renderBoxSplitPartGroupSvg(g, part, `expSplitClip_${idx}`);
+          defs += `    ${r.defs}
+`;
+          creasesOut += `    <g id="CREASE_PART_${idx + 1}" transform="translate(${f(curX)}, 0)">
+      ${r.creaseSvg}
+    </g>
+`;
+          cutsOut += `    <g id="CUT_PART_${idx + 1}" transform="translate(${f(curX)}, 0)">
+      ${r.cutSvg}
+    </g>
+`;
+          curX += part.partW + gapBetweenParts;
+        });
+
+        const svgText = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}mm" height="${totalH}mm" viewBox="0 0 ${totalW} ${totalH}">
+  <!-- ${typeLabel} Split Box (${splitInfo.parts.length} parts) | L=${f(g.L)}mm W=${f(g.W)}mm H=${f(g.H)}mm -->
+  <defs>
+${defs}  </defs>
+  <g id="CREASE" stroke="#0000FF" stroke-width="0.2" fill="none">
+${creasesOut}  </g>
+  <g id="CUT" stroke="#FF0000" stroke-width="0.2" fill="none" stroke-linejoin="miter">
+${cutsOut}  </g>
+</svg>
+`;
+        const fname = `BOX_${typeLabel}_SPLIT_${splitInfo.parts.length}parts_${f(g.W)}x${f(g.L)}x${f(g.H)}mm.svg`;
+        const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Сохранён 1:1 крой (${splitInfo.parts.length} части): ${fname}`, 'success');
+        return;
+      }
+
+      const w = f(g.totalW);
+      const h = f(g.totalH);
 
       const creaseLines = g.creases
         .map(c => `    <line x1="${f(c.x1)}" y1="${f(c.y1)}" x2="${f(c.x2)}" y2="${f(c.y2)}" />`)
@@ -4169,12 +5092,198 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
       showToast(`Сохранён 1:1 крой коробки: ${fname}`, 'success');
     }
 
+
+    function syncBoxSplitUI() {
+      const target = state.boxSplitTargetCount;
+      const applied = state.boxAppliedSplitLines || [];
+      const pending = state.boxPendingSplitLines || [];
+
+      const badge = document.getElementById('boxSplitStatusBadge');
+      if (badge) {
+        if (applied.length > 0) {
+          badge.textContent = `Разрезана на ${applied.length + 1} части`;
+          badge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold';
+        } else if (target > 1) {
+          badge.textContent = `Выбор (${pending.length}/${target - 1})`;
+          badge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/40';
+        } else {
+          badge.textContent = '1 часть';
+          badge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700';
+        }
+      }
+
+      [1, 2, 3].forEach(cnt => {
+        const btn = document.getElementById(`btnBoxSplit${cnt}`);
+        if (!btn) return;
+        const active = (cnt === target);
+        btn.className = active
+          ? 'py-1.5 px-2 rounded-lg border border-cyan-500 bg-cyan-500/20 text-white text-[11px] font-semibold transition cursor-pointer'
+          : 'py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-950 hover:border-slate-600 text-slate-300 text-[11px] font-semibold transition cursor-pointer';
+      });
+
+      const wizardBox = document.getElementById('boxSplitWizardBox');
+      if (wizardBox) {
+        wizardBox.classList.toggle('hidden', target === 1 && applied.length === 0);
+      }
+
+      const instEl = document.getElementById('boxSplitInstructionText');
+      if (instEl) {
+        const needed = target - 1;
+        if (applied.length > 0) {
+          instEl.textContent = `Коробка разделена на ${applied.length + 1} части. Клапан склейки добавлен.`;
+          instEl.className = 'text-[11px] text-emerald-200 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-2.5 py-1.5 leading-snug';
+        } else if (pending.length < needed) {
+          instEl.textContent = needed === 1
+            ? 'Выберите 1 линию разреза на чертеже (или кнопкой ниже) и нажмите «Разрезать»'
+            : `Выберите 2 линии разреза на чертеже (выбрано ${pending.length} из 2) и нажмите «Разрезать»`;
+          instEl.className = 'text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-snug';
+        } else {
+          instEl.textContent = 'Линия выбрана! Проверьте сторону клапана склейки и нажмите «Разрезать»';
+          instEl.className = 'text-[11px] text-cyan-200 bg-cyan-500/10 border border-cyan-500/30 rounded-lg px-2.5 py-1.5 leading-snug';
+        }
+      }
+
+      document.querySelectorAll('.box-split-line-btn').forEach(btn => {
+        const lineId = btn.dataset.splitLine;
+        const isSel = pending.includes(lineId);
+        btn.className = isSel
+          ? 'box-split-line-btn py-1 px-1.5 rounded bg-amber-500/25 border border-amber-400 text-[10px] font-mono text-amber-200 font-bold cursor-pointer transition'
+          : 'box-split-line-btn py-1 px-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300 cursor-pointer transition';
+      });
+
+      // Переключатели стороны клапана склейки (по умолчанию 'right' — на 2-й части / 3-й части)
+      const side1 = state.boxSplitFlapSides[0] || 'right';
+      const b1L = document.getElementById('btnFlapSide1_Left');
+      const b1R = document.getElementById('btnFlapSide1_Right');
+      if (b1L && b1R) {
+        b1L.className = side1 === 'left'
+          ? 'px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-semibold cursor-pointer transition'
+          : 'px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer transition';
+        b1R.className = side1 === 'right'
+          ? 'px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-semibold cursor-pointer transition'
+          : 'px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer transition';
+      }
+
+      const row2 = document.getElementById('boxSplitFlapSide2Row');
+      if (row2) {
+        row2.classList.toggle('hidden', target < 3);
+        const side2 = state.boxSplitFlapSides[1] || 'right';
+        const b2L = document.getElementById('btnFlapSide2_Left');
+        const b2R = document.getElementById('btnFlapSide2_Right');
+        if (b2L && b2R) {
+          b2L.className = side2 === 'left'
+            ? 'px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-semibold cursor-pointer transition'
+            : 'px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer transition';
+          b2R.className = side2 === 'right'
+            ? 'px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-semibold cursor-pointer transition'
+            : 'px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer transition';
+        }
+      }
+
+      const execBtn = document.getElementById('btnExecuteBoxSplit');
+      const resetBtn = document.getElementById('btnResetBoxSplit');
+      if (execBtn) {
+        execBtn.disabled = (pending.length !== (target - 1));
+      }
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', applied.length === 0 && pending.length === 0);
+      }
+
+      const nestModeWrap = document.getElementById('boxSplitNestModeWrap');
+      if (nestModeWrap) {
+        nestModeWrap.classList.toggle('hidden', applied.length === 0);
+      }
+      const bSet = document.getElementById('btnBoxSplitLayoutSet');
+      const bSep = document.getElementById('btnBoxSplitLayoutSeparate');
+      if (bSet && bSep) {
+        const act = 'py-1.5 px-2 rounded-lg border border-cyan-500 bg-cyan-500/15 text-white text-[10px] font-semibold transition cursor-pointer text-center';
+        const inact = 'py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-slate-600 text-slate-300 text-[10px] font-semibold transition cursor-pointer text-center';
+        bSet.className = state.boxSplitLayoutMode === 'set' ? act : inact;
+        bSep.className = state.boxSplitLayoutMode === 'separate' ? act : inact;
+      }
+    }
+
+    function setBoxSplitTarget(cnt) {
+      state.boxSplitTargetCount = cnt;
+      if (cnt === 1) {
+        state.boxPendingSplitLines = [];
+        state.boxAppliedSplitLines = [];
+      } else {
+        // Если меняем режим 2 <-> 3, сбрасываем применённый разрез, чтобы выбрать нужные линии
+        state.boxAppliedSplitLines = [];
+        const needed = cnt - 1;
+        if (state.boxPendingSplitLines.length > needed) {
+          state.boxPendingSplitLines = state.boxPendingSplitLines.slice(0, needed);
+        }
+        if (state.boxSubView !== 'die') {
+          setBoxSubView('die');
+        }
+      }
+      syncBoxSplitUI();
+      invalidateBoxAndRefresh();
+    }
+
+    function togglePendingSplitLine(lineId) {
+      if (state.boxSplitTargetCount <= 1) return;
+      // Если разрез уже был выполнен — возвращаем к режиму выбора линий
+      if (state.boxAppliedSplitLines.length > 0) {
+        state.boxAppliedSplitLines = [];
+      }
+      const needed = state.boxSplitTargetCount - 1;
+      const idx = state.boxPendingSplitLines.indexOf(lineId);
+      if (idx !== -1) {
+        state.boxPendingSplitLines.splice(idx, 1);
+      } else {
+        if (needed === 1) {
+          state.boxPendingSplitLines = [lineId];
+        } else {
+          if (state.boxPendingSplitLines.length >= needed) {
+            state.boxPendingSplitLines.shift();
+          }
+          state.boxPendingSplitLines.push(lineId);
+        }
+      }
+      syncBoxSplitUI();
+      if (state.shapeType === 'box' && state.boxSubView === 'die') {
+        renderSingleBoxDieSvg(calculateBoxGeometry());
+      }
+    }
+
+    function executeBoxSplit() {
+      const needed = state.boxSplitTargetCount - 1;
+      if (needed <= 0 || state.boxPendingSplitLines.length !== needed) {
+        showToast(`Выберите ${needed === 1 ? '1 линию' : '2 линии'} биговки на чертеже`, 'error');
+        return;
+      }
+      state.boxAppliedSplitLines = state.boxPendingSplitLines.slice();
+      state.activeSeparateTabIdx = 0;
+      syncBoxSplitUI();
+      invalidateBoxAndRefresh();
+      showToast(`Коробка разделена на ${state.boxAppliedSplitLines.length + 1} части с клапаном склейки`, 'success');
+    }
+
+    function resetBoxSplit() {
+      state.boxSplitTargetCount = 1;
+      state.boxPendingSplitLines = [];
+      state.boxAppliedSplitLines = [];
+      state.activeSeparateTabIdx = 0;
+      syncBoxSplitUI();
+      invalidateBoxAndRefresh();
+    }
+
     function syncBoxPanelSummaryUI() {
       const f = fmtBoxNum;
       const g = calculateBoxGeometry();
+      const splitInfo = computeBoxSplitParts(g);
       const sizeEl = document.getElementById('boxBlankSizeSummary');
       const brkEl = document.getElementById('boxPanelBreakdown');
-      if (sizeEl) sizeEl.textContent = `${f(g.totalW)} × ${f(g.totalH)} мм`;
+      if (sizeEl) {
+        if (splitInfo) {
+          sizeEl.textContent = splitInfo.parts.map(p => `${f(p.partW)}×${f(p.partH)}`).join(' + ') + ' мм';
+        } else {
+          sizeEl.textContent = `${f(g.totalW)} × ${f(g.totalH)} мм`;
+        }
+      }
       if (brkEl) {
         brkEl.innerHTML =
           `Панели: Клей <span class="text-slate-200">${f(g.glueW)}</span> + ` +
@@ -4434,15 +5543,40 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
 
     function calculateLayoutForFormat(formatObj, allowComputeIfMissing = true) {
       if (state.shapeType === 'box') {
-        const cached = state.cachedBoxResults[formatObj.id];
-        if (cached) {
-          const netSheets = cached.count > 0 ? Math.ceil(state.quantity / cached.count) : 0;
-          const grossSheets = cached.count > 0 ? netSheets + state.makeready : 0;
-          return { ...cached, netSheets, grossSheets };
+        let cached = state.cachedBoxResults[formatObj.id];
+        if (!cached) {
+          cached = calculateBoxLayoutForFormat(formatObj);
+          state.cachedBoxResults[formatObj.id] = cached;
         }
-        const computed = calculateBoxLayoutForFormat(formatObj);
-        state.cachedBoxResults[formatObj.id] = computed;
-        return computed;
+        if (cached.isSeparateMode && cached.separateSheets && cached.separateSheets.length > 0) {
+          const tabIdx = Math.min(state.activeSeparateTabIdx, cached.separateSheets.length - 1);
+          const updatedSeparate = cached.separateSheets.map(sh => {
+            const netSheets = sh.count > 0 ? Math.ceil(state.quantity / sh.count) : 0;
+            const grossSheets = sh.count > 0 ? netSheets + state.makeready : 0;
+            return { ...sh, targetQty: state.quantity, netSheets, grossSheets };
+          });
+          const cur = updatedSeparate[tabIdx];
+          const sumNetAll = updatedSeparate.reduce((a, b) => a + b.netSheets, 0);
+          const sumGrossAll = updatedSeparate.reduce((a, b) => a + b.grossSheets, 0);
+          return {
+            ...cached,
+            separateSheets: updatedSeparate,
+            activeSeparateSheet: cur,
+            items: cur.items,
+            count: cur.count,
+            singlePieceArea: cur.singlePieceArea,
+            zoneUtilPct: cur.zoneUtilPct,
+            sheetUtilPct: cur.sheetUtilPct,
+            netSheets: cur.netSheets,
+            grossSheets: cur.grossSheets,
+            sumNetAllSheets: sumNetAll,
+            sumGrossAllSheets: sumGrossAll,
+            label: cur.label
+          };
+        }
+        const netSheets = cached.count > 0 ? Math.ceil(state.quantity / cached.count) : 0;
+        const grossSheets = cached.count > 0 ? netSheets + state.makeready : 0;
+        return { ...cached, netSheets, grossSheets };
       }
 
       if (state.shapeType === 'photo') {
@@ -4562,8 +5696,8 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
     }
 
     function applyResultToUi(res35, res50, activeRes) {
-      const isSep = activeRes.isPhotoSetMode && activeRes.isSeparateMode;
-      const isSet = activeRes.isPhotoSetMode && !isSep;
+      const isSep = (activeRes.isPhotoSetMode || activeRes.isBoxSplitMode) && activeRes.isSeparateMode;
+      const isSet = (activeRes.isPhotoSetMode || activeRes.isBoxSplitMode) && !isSep;
       const unitShort = isSet ? 'наб.' : 'шт.';
       const unitPerSheet = isSet ? 'наб/л' : 'шт/л';
 
@@ -4636,7 +5770,7 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
       const subEl = document.getElementById('separateSheetSubtitle');
       if (!bar) return;
 
-      if (!activeRes.isPhotoSetMode || !activeRes.isSeparateMode || !activeRes.separateSheets || activeRes.separateSheets.length === 0) {
+      if (!(activeRes.isPhotoSetMode || activeRes.isBoxSplitMode) || !activeRes.isSeparateMode || !activeRes.separateSheets || activeRes.separateSheets.length === 0) {
         bar.classList.add('hidden');
         return;
       }
@@ -4777,7 +5911,33 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
         const px = M + item.x;
         const py = M + item.y;
 
-        if (res.isBoxMode && res.boxGeom) {
+        if (res.isBoxMode && res.isBoxSplitMode && res.boxGeom && res.boxSplitInfo) {
+          const g = res.boxGeom;
+          const part = res.boxSplitInfo.parts[item.partIndex];
+          const tf = getBoxSplitPartTransform(part, M, M, item);
+          const palette = SHAPE_COLORS[item.partIndex % SHAPE_COLORS.length];
+          const renderedPart = renderBoxSplitPartGroupSvg(g, part, `sheetSplitClip_${idx}_${item.partIndex}`);
+          const cx = px + item.w / 2;
+          const cy = py + item.h / 2;
+
+          html += `<g class="label-item cursor-pointer hover:opacity-85 transition-opacity" data-idx="${idx}" data-title="${part.name}" data-set="${item.setNum || 1}" data-x="${item.x.toFixed(1)}" data-y="${item.y.toFixed(1)}" data-w="${item.w.toFixed(1)}" data-h="${item.h.toFixed(1)}" data-angle="${item.angle}">`;
+          html += `<defs>${renderedPart.defs}</defs>`;
+          html += `<g transform="${tf}">`;
+          html += `<g fill="${palette.fill}" stroke="none">${renderedPart.fillSvg}</g>`;
+          html += `<g stroke="#3b82f6" stroke-width="0.65" stroke-dasharray="3.2 2.2" fill="none">${renderedPart.creaseSvg}</g>`;
+          html += `<g stroke="#ef4444" stroke-width="0.85" fill="none" stroke-linejoin="round">${renderedPart.cutSvg}</g>`;
+          html += `</g>`;
+
+          if (showNumbers) {
+            const fontSize = Math.max(5.0, Math.min(10.5, Math.min(item.w, item.h) * 0.14));
+            html += `
+              <text x="${cx.toFixed(1)}" y="${(cy + fontSize * 0.35).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="${fontSize.toFixed(1)}" font-weight="700" font-family="JetBrains Mono, monospace">
+                Ч.${item.partId} (${item.angle}°)
+              </text>
+            `;
+          }
+          html += `</g>`;
+        } else if (res.isBoxMode && res.boxGeom) {
           const g = res.boxGeom;
           const tf = getBoxDieSvgTransform(g, M, M, item);
           const isFlipped = (item.angle === 180 || item.angle === 270);
@@ -4950,6 +6110,49 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
         });
         svgOut += `  </g>
 </svg>`;
+      } else if (res.isBoxMode && res.isBoxSplitMode && res.boxGeom && res.boxSplitInfo) {
+        const f = fmtBoxNum;
+        const g = res.boxGeom;
+        const typeLabel = g.isEcma020 ? 'ECMA-A20.20' : (g.isEcma055 ? 'ECMA-A55.20' : 'ECMA-A60.20');
+        let defs = '';
+        let allCreases = '';
+        let allCuts = '';
+        res.items.forEach((item, idx) => {
+          const part = res.boxSplitInfo.parts[item.partIndex];
+          const tf = getBoxSplitPartTransform(part, M, M, item);
+          const r = renderBoxSplitPartGroupSvg(g, part, `expSheetSplitClip_${idx}`);
+          defs += `    ${r.defs}
+`;
+          allCreases += `    <g id="CREASE_PART_${item.partId}_BOX_${idx + 1}" transform="${tf}">
+      ${r.creaseSvg}
+    </g>
+`;
+          allCuts += `    <g id="CUT_PART_${item.partId}_BOX_${idx + 1}" transform="${tf}">
+      ${r.cutSvg}
+    </g>
+`;
+        });
+        svgOut += `  <defs>
+${defs}  </defs>
+`;
+        svgOut += `  <g id="CREASE" stroke="#0000FF" stroke-width="0.2" fill="none">
+${allCreases}  </g>
+`;
+        svgOut += `  <g id="CUT" stroke="#FF0000" stroke-width="0.2" fill="none" stroke-linejoin="miter">
+${allCuts}  </g>
+</svg>`;
+
+        const blob = new Blob([svgOut], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `OffsetNest_${fmt.id}_${typeLabel}_SPLIT_${res.boxSplitInfo.parts.length}parts_${f(g.W)}x${f(g.L)}x${f(g.H)}mm.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Раскладка разделённых частей коробки сохранена в SVG 1:1', 'success');
+        return;
       } else if (res.isBoxMode && res.boxGeom) {
         const f = fmtBoxNum;
         const g = res.boxGeom;
@@ -5998,6 +7201,57 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
         }
       });
 
+
+      // События разделения коробки на 2 или 3 части
+      document.getElementById('btnBoxSplit1')?.addEventListener('click', () => setBoxSplitTarget(1));
+      document.getElementById('btnBoxSplit2')?.addEventListener('click', () => setBoxSplitTarget(2));
+      document.getElementById('btnBoxSplit3')?.addEventListener('click', () => setBoxSplitTarget(3));
+
+      document.querySelectorAll('.box-split-line-btn').forEach(btn => {
+        btn.addEventListener('click', () => togglePendingSplitLine(btn.dataset.splitLine));
+      });
+
+      document.getElementById('btnFlapSide1_Left')?.addEventListener('click', () => {
+        state.boxSplitFlapSides[0] = 'left';
+        syncBoxSplitUI();
+        if (state.boxAppliedSplitLines.length > 0) invalidateBoxAndRefresh();
+        else if (state.shapeType === 'box' && state.boxSubView === 'die') renderSingleBoxDieSvg(calculateBoxGeometry());
+      });
+      document.getElementById('btnFlapSide1_Right')?.addEventListener('click', () => {
+        state.boxSplitFlapSides[0] = 'right';
+        syncBoxSplitUI();
+        if (state.boxAppliedSplitLines.length > 0) invalidateBoxAndRefresh();
+        else if (state.shapeType === 'box' && state.boxSubView === 'die') renderSingleBoxDieSvg(calculateBoxGeometry());
+      });
+      document.getElementById('btnFlapSide2_Left')?.addEventListener('click', () => {
+        state.boxSplitFlapSides[1] = 'left';
+        syncBoxSplitUI();
+        if (state.boxAppliedSplitLines.length > 0) invalidateBoxAndRefresh();
+        else if (state.shapeType === 'box' && state.boxSubView === 'die') renderSingleBoxDieSvg(calculateBoxGeometry());
+      });
+      document.getElementById('btnFlapSide2_Right')?.addEventListener('click', () => {
+        state.boxSplitFlapSides[1] = 'right';
+        syncBoxSplitUI();
+        if (state.boxAppliedSplitLines.length > 0) invalidateBoxAndRefresh();
+        else if (state.shapeType === 'box' && state.boxSubView === 'die') renderSingleBoxDieSvg(calculateBoxGeometry());
+      });
+
+      document.getElementById('btnExecuteBoxSplit')?.addEventListener('click', executeBoxSplit);
+      document.getElementById('btnResetBoxSplit')?.addEventListener('click', resetBoxSplit);
+
+      document.getElementById('btnBoxSplitLayoutSet')?.addEventListener('click', () => {
+        state.boxSplitLayoutMode = 'set';
+        state.activeSeparateTabIdx = 0;
+        syncBoxSplitUI();
+        invalidateBoxAndRefresh();
+      });
+      document.getElementById('btnBoxSplitLayoutSeparate')?.addEventListener('click', () => {
+        state.boxSplitLayoutMode = 'separate';
+        state.activeSeparateTabIdx = 0;
+        syncBoxSplitUI();
+        invalidateBoxAndRefresh();
+      });
+
       // Подвиды коробок (Лист / Крой 1 шт / 3D)
       document.getElementById('btnBoxSubSheet').addEventListener('click', () => setBoxSubView('sheet'));
       document.getElementById('btnBoxSubDie').addEventListener('click', () => setBoxSubView('die'));
@@ -6468,7 +7722,12 @@ ${innerPaths}${notchLines ? '\n' + notchLines : ''}
       let postCost = 0;
       if (document.getElementById('chkPostVysechka')?.checked) postCost += grossSheets * rates.vysechka;
       if (document.getElementById('chkPostLaminasiya')?.checked) postCost += grossSheets * rates.laminasiya;
-      if (document.getElementById('chkPostSkleyka')?.checked) postCost += qty * rates.skleyka;
+      if (document.getElementById('chkPostSkleyka')?.checked) {
+        const seamMultiplier = (state.shapeType === 'box' && state.boxAppliedSplitLines && state.boxAppliedSplitLines.length > 0)
+          ? (1 + state.boxAppliedSplitLines.length)
+          : 1;
+        postCost += qty * rates.skleyka * seamMultiplier;
+      }
       if (document.getElementById('chkPostKongrev')?.checked) postCost += grossSheets * rates.kongrev;
       if (document.getElementById('chkPostCtp')?.checked) postCost += rates.ctp;
 
